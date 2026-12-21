@@ -37,8 +37,8 @@ upload or a publishing credential in the workflow.
    maintenance status. This required check must not depend on a live module
    mirror.
 7. Verify the lowest-dependency and clean-distribution jobs.
-8. Verify `pie install 'getbible/sword:^0.1.1'` resolves a published native
-   source package for a clean supported PHP installation.
+8. Verify the [native installation](installation.md#native-extension) builds
+   the published source archive through PIE on a clean supported PHP runtime.
 9. Merge through a maintainer-reviewed pull request and wait for required
    checks on `main`.
 

@@ -36,8 +36,11 @@ final class ConsoleApplicationFactoryTest extends TestCase
         ]));
         $application = ConsoleApplicationFactory::create($container);
 
+        $version = file_get_contents(dirname(__DIR__, 3) . '/VERSION');
+        self::assertIsString($version);
+        self::assertNotSame('', trim($version));
         self::assertSame('GetBible Scripture', $application->getName());
-        self::assertSame('1.0.0', $application->getVersion());
+        self::assertSame(trim($version), $application->getVersion());
         self::assertTrue($application->hasCommand('scripture:doctor'));
         self::assertTrue($application->hasCommand('scripture:setup'));
         self::assertFalse($application->hasCommand('scripture:initialize'));

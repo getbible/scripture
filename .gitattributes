@@ -1,6 +1,13 @@
 * text=auto eol=lf
 
 /.github export-ignore
+/.phpunit.cache export-ignore
+/.phpunit.result.cache export-ignore
+/build export-ignore
+/composer.lock export-ignore
+/coverage.xml export-ignore
+/dist export-ignore
+/vendor export-ignore
 /scripts export-ignore
 /tests export-ignore
 /.editorconfig export-ignore

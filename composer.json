@@ -25,15 +25,15 @@
         "sword"
     ],
     "require": {
-        "php": ">=8.2 <8.6",
+        "php": ">=8.3 <8.6",
         "ext-getbiblesword": "^0.1.0",
         "ext-hash": "*",
         "ext-json": "*",
+        "joomla/console": "^4.0",
         "joomla/di": "^3.1.1 || ^4.0",
-        "joomla/console": "^3.0 || ^4.0",
-        "joomla/event": "^3.0.2 || ^4.0",
+        "joomla/event": "^4.0",
         "joomla/filesystem": "^3.0 || ^4.0",
-        "joomla/registry": "^3.0.2 || ^4.0"
+        "joomla/registry": "^4.0"
     },
     "require-dev": {
         "phpstan/phpstan": "^2.1",
@@ -41,7 +41,7 @@
         "squizlabs/php_codesniffer": "^3.13 || ^4.0"
     },
     "suggest": {
-        "getbible/sword": "Install the native PHP extension with PIE: pie install 'getbible/sword:^0.1.1'"
+        "getbible/sword": "Install the native PHP extension with PIE as described in docs/installation.md"
     },
     "autoload": {
         "psr-4": {

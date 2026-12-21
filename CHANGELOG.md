@@ -7,6 +7,26 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-21
+
+### Changed
+
+- Scripture now requires PHP 8.3–8.5 and Joomla Framework Console, Event and
+  Registry 4. DI and Filesystem still support both 3 and 4. This removes the
+  dependency on Joomla Application 3, whose Diactoros requirements prevent
+  Composer from installing a secure dependency set on PHP 8.2.
+- To upgrade from 1.x, check your PHP version and Joomla constraints, then run
+  `composer require 'getbible/scripture:^2.0' --with-all-dependencies`.
+  The PHP API and snapshot format are unchanged.
+
+### Fixed
+
+- The release ZIP excludes installed dependencies, the generated lock file
+  and local build and test output.
+- The installation guide and CI use the published `getbible/sword` 0.1.0
+  source archive with PIE. Native compatibility remains 0.1.x, tested with
+  getBibleSword 0.3.0, C ABI 1, `getbiblesword.ndjson/v1` and SWORD 1.9.0.
+
 ## [1.0.0] - 2026-07-26
 
 ### Added
@@ -57,5 +77,6 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - Snapshot recovery verifies bound hashes and preserves leased readers before
   activation or cleanup.
 
-[Unreleased]: https://github.com/getbible/scripture/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/getbible/scripture/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/getbible/scripture/compare/v1.0.0...v2.0.0
 [1.0.0]: https://github.com/getbible/scripture/releases/tag/v1.0.0

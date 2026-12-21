@@ -2,10 +2,11 @@
 
 ## Development
 
-Install the native extension first, then install Composer dependencies:
+Use PHP 8.3–8.5 and [install the native extension](docs/installation.md#native-extension)
+before installing Composer dependencies.
 
 ```bash
-pie install 'getbible/sword:^0.1.1'
+php --ri getbiblesword
 composer install
 composer check
 ```
