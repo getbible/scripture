@@ -8,24 +8,42 @@ SWORD modules. The recipient should start the product without compiling a PHP
 extension or running dependency-manager commands. See
 [shipping and deployment](distribution.md).
 
-Developers adding the library to an existing Composer application install the
-native prerequisite first:
+## Native extension
+
+Use Linux with PHP 8.3, 8.4 or 8.5. If `php --ri getbiblesword` already reports
+0.1.x for that PHP installation, proceed to the Composer step.
+
+The [0.1.0 release](https://github.com/getbible/sword/releases/tag/v0.1.0)
+includes the native sources in a separate archive. PIE cannot discover that
+archive by name. Use PIE 1.4.9 with the verified local source directory, as in
+CI. Install the matching PHP development tools (`php-config` and `phpize`)
+and the [native build dependencies](distribution.md#container-build-pattern)
+first. Run these commands in Bash.
 
 ```bash
-pie install 'getbible/sword:^0.1.1'
-php --ri getbiblesword
-composer require getbible/scripture
+(
+    set -euo pipefail
+    work="$(mktemp -d)"
+    trap 'rm -rf "$work"' EXIT
+    cd "$work"
+    curl -fsSL --proto '=https' --retry 3 -o sword.tgz \
+        https://github.com/getbible/sword/releases/download/v0.1.0/php_getbiblesword-0.1.0-src.tgz
+    echo '0a06755ee32766e1a672912ee829b441cdaa7d77f0649ea2b73ffa5fc291bf64  sword.tgz' \
+        | sha256sum --check --strict
+    tar -xzf sword.tgz
+    pie install --no-cache --working-dir="$work/php_getbiblesword-0.1.0"
+    php --ri getbiblesword
+)
 ```
 
-The released `getbible/sword` PIE package contains the pinned getBibleSword and
-CrossWire SWORD sources. PIE builds and enables the extension for the selected
-PHP installation. PIE, rather than Composer, owns the native-install
-confirmation and any administrator prompt.
+## Composer installation
 
-Use extension package `0.1.1` or later for this one-command installation path.
-The already-published `0.1.0` runtime satisfies this library's ABI requirement
-when it is installed, but that release used a source-asset name that PIE cannot
-discover through the normal package command.
+Once the extension is loaded, install Scripture in your application directory.
+Version 2 requires Joomla Framework Console, Event and Registry 4.
+
+```bash
+composer require 'getbible/scripture:^2.0'
+```
 
 ## Why Composer does not install the extension
 
@@ -81,8 +99,8 @@ action. Its installer should coordinate the independent tools in this order:
 1. check `php --ri getbiblesword`;
 2. if the extension is missing, explain the native change and ask the operator
    for confirmation;
-3. after confirmation, invoke
-   `pie install 'getbible/sword:^0.1.1'` for the selected PHP runtime;
+3. after confirmation, follow the [native extension steps](#native-extension)
+   for the selected PHP runtime;
 4. start a new PHP process and verify `php --ri getbiblesword`;
 5. run `composer install` or `composer require getbible/scripture`;
 6. invoke `scripture:setup` and then `scripture:doctor`.

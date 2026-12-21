@@ -1,7 +1,7 @@
 # GetBible Scripture
 
 [![CI](https://github.com/getbible/scripture/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/getbible/scripture/actions/workflows/ci.yml)
-[![PHP](https://img.shields.io/badge/PHP-8.2--8.5-777bb4.svg)](composer.json)
+[![PHP](https://img.shields.io/badge/PHP-8.3--8.5-777bb4.svg)](composer.json)
 [![Contract](https://img.shields.io/badge/contract-getbiblesword.ndjson%2Fv1-blue.svg)](docs/contract-v1.md)
 [![License](https://img.shields.io/badge/license-GPL--2.0--only-blue.svg)](LICENSE)
 
@@ -41,23 +41,21 @@ distributors.
 
 Direct library integration requires:
 
-- Linux with PHP 8.2, 8.3, 8.4, or 8.5.
-- The `getbiblesword` PHP extension, installed through PIE.
-- Joomla Framework Console, DI, Event, Filesystem, and Registry packages,
-  installed by Composer.
+- Linux with PHP 8.3, 8.4, or 8.5.
+- The [native `getbiblesword` extension](docs/installation.md#native-extension) 0.1.x.
+- Joomla Framework Console, Event and Registry 4, plus DI and Filesystem
+  3 or 4, installed by Composer.
 - A readable SWORD module root.
 
 ```bash
-pie install 'getbible/sword:^0.1.1'
 php --ri getbiblesword
-composer require getbible/scripture
+composer require 'getbible/scripture:^2.0'
 ```
 
-PIE owns the native-install confirmation and any administrator prompt. Version
-`0.1.1` is the first extension release whose source asset follows PIE's normal
-discovery convention. An already-installed `0.1.0` extension remains compatible
-with this package, but its published source asset cannot be installed by that
-one-command path.
+When upgrading from 1.x, first move to a supported PHP version and check that
+your application allows Joomla Console 4. Run `composer require
+'getbible/scripture:^2.0' --with-all-dependencies` to update the lock file.
+The Scripture API, native ABI and snapshot format are unchanged.
 
 The extension check is intentionally strict. Composer treats PHP extensions as
 platform requirements; it verifies that `ext-getbiblesword` is loaded but does

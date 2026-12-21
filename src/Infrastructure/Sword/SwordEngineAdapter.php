@@ -48,7 +48,7 @@ final class SwordEngineAdapter implements ModuleExtractorInterface
     {
         if (!extension_loaded('getbiblesword') || !class_exists(\GetBible\Sword\Engine::class)) {
             throw new NativeEngineException(
-                'The getbiblesword PHP extension is required. Install it with: pie install getbible/sword',
+                'The getbiblesword PHP extension is required. See docs/installation.md for PIE setup.',
             );
         }
 

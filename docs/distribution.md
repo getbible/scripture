@@ -29,6 +29,7 @@ FROM php:8.4-cli-bookworm
 
 ARG PIE_VERSION=1.4.9
 ARG PIE_SHA256=19a31ddd4bfd08b9eb5eaad2e5f63e76e7919cae7683852da41c80da704ad6c0
+ARG SWORD_SHA256=0a06755ee32766e1a672912ee829b441cdaa7d77f0649ea2b73ffa5fc291bf64
 
 ENV GETBIBLE_SCRIPTURE_CONFIG_PATH=/etc/getbible/scripture.json \
     GETBIBLE_SCRIPTURE_MODULE_PATH=/var/lib/getbible/sword \
@@ -64,9 +65,14 @@ RUN set -eux; \
         --output /tmp/pie.phar \
         "https://github.com/php/pie/releases/download/${PIE_VERSION}/pie.phar"; \
     echo "${PIE_SHA256}  /tmp/pie.phar" | sha256sum --check --strict; \
-    php /tmp/pie.phar install --no-cache 'getbible/sword:^0.1.1'; \
+    curl -fsSL --proto '=https' --retry 3 -o /tmp/sword.tgz \
+        https://github.com/getbible/sword/releases/download/v0.1.0/php_getbiblesword-0.1.0-src.tgz; \
+    echo "${SWORD_SHA256}  /tmp/sword.tgz" | sha256sum --check --strict; \
+    tar -xzf /tmp/sword.tgz -C /tmp; \
+    COMPOSER_ALLOW_SUPERUSER=1 php /tmp/pie.phar install --no-cache \
+        --working-dir=/tmp/php_getbiblesword-0.1.0; \
     php --ri getbiblesword; \
-    rm -f /tmp/pie.phar; \
+    rm -rf /tmp/pie.phar /tmp/sword.tgz /tmp/php_getbiblesword-0.1.0; \
     rm -rf /var/lib/apt/lists/*
 
 COPY --from=composer:2.10.2 /usr/bin/composer /usr/local/bin/composer
