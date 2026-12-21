@@ -21,6 +21,8 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- The release ZIP excludes installed dependencies, the generated lock file
+  and local build and test output.
 - The installation guide and CI use the published `getbible/sword` 0.1.0
   source archive with PIE. Native compatibility remains 0.1.x, tested with
   getBibleSword 0.3.0, C ABI 1, `getbiblesword.ndjson/v1` and SWORD 1.9.0.
